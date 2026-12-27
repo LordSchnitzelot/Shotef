@@ -11,7 +11,7 @@
    the backup is saved only if this device does not have it, or has an older copy. So restoring an
    old backup never undoes newer progress, and two devices can be combined. */
 
-export const FORMAT = 'speaking-app-backup';
+export const FORMAT = 'speaking-app-backup'; // the app's first name: it stays, so older backup files can still be restored
 export const VERSION = 1;
 /* Settings that never go into a backup: the API keys, since a backup file may be shared. */
 export const SECRET_SETTINGS = ['rk', 'gk'];
@@ -21,8 +21,8 @@ export function makeBackup({ words = [], notes = [], meta = [], settings = {} },
   return { format: FORMAT, version: VERSION, exported: new Date(now).toISOString(), words, notes, meta, settings: withoutSecrets(settings) };
 }
 
-/* speaking-backup-2026-10-31.json */
-export const fileName = (now = Date.now()) => 'speaking-backup-' + new Date(now).toISOString().slice(0, 10) + '.json';
+/* fluent+ backup 2026-10-31.json */
+export const fileName = (now = Date.now()) => 'fluent+ backup ' + new Date(now).toISOString().slice(0, 10) + '.json';
 
 /* A problem with a backup file. code: 'bad' (not a backup from this app) or 'newer' (made by a
    newer version of the app, which this one may not understand). */

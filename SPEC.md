@@ -1,4 +1,4 @@
-# Speaking App – Project Spec (v3)
+# fluent+ – Project Spec (v3)
 
 A voice-first web app for training spoken language skills (speaking and listening). Version 3 puts what is decided first, followed by the plan, the tests still needed, and the open questions. Suggestions that are not decided are kept apart, in section 16.
 
@@ -427,6 +427,7 @@ Demo v2 is a single-page prototype of the conversation (Chat) screen. It proved 
 - **v3.12:** Drills use no AI at all: the code compares a sentence answer with the stored right answers and names the kind of grammar mistake itself; an answer in other words is not called wrong ("That is not the answer I have"), and the learner can count it as right. Removed the open question about it. The dictionary grew to 3,858 groups in each language, and the sentences to 1,811.
 - **v3.13:** "I have", "he has" and "I had" are entries (section 3.3, Verbs).
 - **v3.14:** how translation works now: the tutor's AI writes each sentence in English and in Hebrew, in the same reply; a tapped word is translated by the dictionary; when a word has several entries, the AI picks one before the message appears, and no longer at the tap (sections 3.2, 5.6, 5.8 and 7). "How do I say it?" takes one word from the dictionary, with no AI, and flags all the words of a sentence (section 5.9). The Hebrew translation is hidden until it is tapped, which closes the open question about it (section 5.6). A Hebrew prompt in Drills is always shown. Every common meaning of a word is an entry, and section 3.3 says how "heavier", "more careful" and "most" are handled. The dictionary grew to 4,037 groups in each language.
+- **v3.15:** the app is called fluent+, and in Hebrew שוטף+&rlm;.
 
 ## 16. Suggestions (not decided)
 

@@ -68,8 +68,7 @@ body:is([data-mic=rec],[data-mic=say],[data-drill=rec],[data-drill=right],[data-
 
 /* ---------- Home ---------- */
 [data-view=home] header{padding:76px calc(var(--side) + 6px) 0}
-[data-view=home] h1{font:300 min(calc((100vw - 2*var(--side))*.2),10vh)/1.1 var(--head);letter-spacing:-.045em;overflow:visible;animation:clear 1s ease-out backwards}
-[data-view=home] h1:lang(he){letter-spacing:-.02em}
+[data-view=home] h1{font:300 min(calc((100vw - 2*var(--side))*.2),10vh)/1.1 var(--head);letter-spacing:-.02em;overflow:visible;animation:clear 1s ease-out backwards}
 [data-view=home] #st{font-size:16px;color:var(--ink);padding:2px calc(var(--side) + 8px) 0;padding-inline-start:calc(var(--side) + 28px)}
 [data-view=home] #st::before{content:"";position:absolute;inset-inline-start:calc(var(--side) + 10px);top:9px;width:9px;height:9px;border-radius:50%;background:#7cffb8;box-shadow:0 0 12px 2px rgba(96,255,176,.7)}
 @keyframes clear{from{opacity:0;filter:blur(12px)}}

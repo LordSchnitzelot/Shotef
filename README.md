@@ -1,13 +1,14 @@
-# Speaking App
+# fluent+
 
 A voice-first web app for training spoken English (for Hebrew speakers), with Levantine Arabic planned next.
+Its name in Hebrew is שוטף+&rlm;.
 The user talks with an AI tutor and drills words and sentences out loud.
 
 ## Important
 
 - **Never put API keys in this repository.** The app asks each user to type their own key
   in Settings, and it is stored only in that user's browser.
-- The full project spec is [SPEC.md](SPEC.md) (v3.12). It is the source of truth.
+- The full project spec is [SPEC.md](SPEC.md) (v3.15). It is the source of truth.
 - Rules for working on the project are in [CLAUDE.md](CLAUDE.md).
 
 ## Current state

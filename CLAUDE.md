@@ -33,6 +33,13 @@
   appears), `words.js` (My words records and scores), `dictionary.js` (finds the words of the tutor's
   sentences in the dictionary, in code), `store.js` (IndexedDB) and `packs/en-he/pack.js` (the language pack).
   These are ES modules, so the page must be opened over http(s), not as a local file.
+- The app is called "fluent+", and "שוטף+&rlm;" in Hebrew (`app.title`, `strings.js`). The name is also in `index.html`,
+  `manifest.webmanifest`, `backup.js` (what a backup file is called), `README.md` and `SPEC.md`; `strings.test.mjs` checks
+  that the code has one name. The mark `\u200F` at the end of the Hebrew name keeps the plus after the word, on its left.
+  Another name also needs work in the looks: Scrapbook draws the title letter by letter (`BONES`, `looks/scrapbook.js`),
+  and in Neobrutalism the size of the title makes it fill the line (`looks/brutal.css`).
+- "speaking-app" is the app's first name. It stays as the hidden name of the database (`store.js`), of the backup format
+  (`backup.js`) and of the offline copy (`sw.js`): with another name, saved words and old backups would be lost.
 - Every interface text lives in `strings.js`, in English and in Hebrew (the Hebrew uses the plural,
   "הקישו", to address everyone). Add new text to both; `strings.test.mjs` fails if one is missing.
   In `index.html` an element gets its text from `data-t="key"`. Learning content (the tutor's

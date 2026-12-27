@@ -5,6 +5,7 @@
    so cloud sync can be added later.
    If the browser blocks IndexedDB (some private windows), data is kept only until the page closes. */
 
+/* The app's first name. It stays: under another name the browser would open a new, empty database. */
 const DB = 'speaking-app', VERSION = 3, WORDS = 'words', NOTES = 'notes', META = 'meta';
 let db = null;
 
