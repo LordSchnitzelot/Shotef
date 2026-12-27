@@ -9,6 +9,7 @@ Rubik: Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/
 Heebo: Copyright 2014 The Heebo Project Authors (https://github.com/OdedEzer/heebo)
 Albert Sans: Copyright 2021 The Albert Sans Project Authors (https://github.com/usted/Albert-Sans)
 Archivo: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Archivo Plus: the plus sign of Archivo, shown larger (looks/brutal.css)
 Caveat: Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 Gveret Levin: Copyright 2024 The Gveret Levin Project Authors (https://github.com/AlefAlefAlef/gveret-levin)
 Miriam Libre: Copyright 2023 The Miriam Libre Project Authors (https://github.com/simoncozens/Miriam-Libre/)

@@ -18,7 +18,7 @@ export const STRINGS = {
     'lang.he': 'Hebrew',
     'lang.ar': 'Arabic',
 
-    'app.title': 'Speaking',
+    'app.title': 'fluent+',
     'app.back': 'Back to home',
     'app.words': 'My words ({n})',
     'app.settings': 'Settings',
@@ -282,7 +282,7 @@ export const STRINGS = {
     'lang.he': 'עברית',
     'lang.ar': 'ערבית',
 
-    'app.title': 'מדברים',
+    'app.title': 'שוטף+\u200F', // the invisible mark at the end keeps the plus after the word (on its left), also in a line that runs from left to right
     'app.back': 'חזרה למסך הבית',
     'app.words': 'המילים שלי ({n})',
     'app.settings': 'הגדרות',
@@ -562,10 +562,11 @@ export function t(key, vars = {}) {
 }
 
 /* Fills the static page: data-t sets the text, data-t-aria the aria-label, data-t-ph the
-   placeholder. Also sets the page's language and direction. */
+   placeholder. Also sets the page's language and direction, and the app's name in the browser's tab. */
 export function applyStrings() {
   document.documentElement.lang = current;
   document.documentElement.dir = UI_DIR[current];
+  document.title = t('app.title');
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-t-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.tAria)));
   document.querySelectorAll('[data-t-ph]').forEach(el => el.setAttribute('placeholder', t(el.dataset.tPh)));

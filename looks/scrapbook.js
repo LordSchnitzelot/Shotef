@@ -36,27 +36,29 @@ const drawing = ({ fill, color, lines }) => `url("data:image/svg+xml,${encodeURI
   `<g transform="translate(${copy * 96})"><path d="${fill}" fill="${color}" stroke="none"/>${lines.map(([d, width], i) => `<path d="${byHand(d, .7, copy * 5 + i + 1)}" stroke-width="${width}"/><path d="${byHand(d, 1, copy * 5 + i + 30)}" stroke-width="${width * .55}"/>`).join('')}</g>`).join('')}</svg>`)}")`;
 
 /* ---------- The title ---------- */
-/* The bone of every letter, 76 by 100: where its strokes go, and its width when it is narrow. */
+/* The bone of every letter of the app's name (app.title, strings.js), about 76 by 100: where its strokes go, and its
+   width when that is not 70. A letter that is not here would be left out: another name needs its letters drawn. */
 const BONES = {
-  S: 'M64 18C48 -4 12 2 13 28C14 52 66 44 66 74C65 104 20 104 8 80', P: 'M14 98C10 62 14 34 12 6C46 -6 76 8 68 34C60 58 34 57 16 54', E: 'M66 8C46 4 28 6 12 6C14 38 10 66 12 94C32 96 50 92 68 94M13 50C30 48 44 50 57 48',
-  A: 'M4 96C18 64 28 34 38 2C50 34 60 64 74 96M18 64C34 60 48 62 62 62', K: 'M12 4C14 36 10 66 12 98M66 6C50 26 32 42 14 53C34 64 52 80 68 97', I: 'M12 8C30 4 50 6 62 8M38 8C36 40 40 66 36 92M10 94C30 90 48 92 64 92',
-  N: 'M8 96C10 60 8 30 12 4C34 34 50 66 68 94C70 62 66 34 70 2', G: 'M68 18C48 -4 12 6 8 46C4 88 36 104 66 86C70 76 70 66 68 56C58 54 48 56 40 58',
-  מ: 'M8 8C15 15 21 23 26 33C17 52 12 74 7 94M26 33C34 6 62 6 67 32C70 54 68 74 67 93C58 95 50 94 42 94', ד: 'M6 12C28 8 52 10 74 11M59 12C61 40 58 68 58 95', ב: 'M12 11C34 7 58 8 60 28C62 52 59 72 58 91M4 92C28 89 54 90 75 92',
-  ר: 'M8 11C30 8 56 6 61 26C64 48 61 70 61 95', י: 'M24 10C38 6 48 12 46 28C45 38 42 45 38 52', ם: 'M12 11C32 7 60 7 65 20C69 44 66 70 66 92C48 95 28 94 12 92C10 64 14 36 12 11Z',
+  F: 'M68 8C48 4 30 8 13 6C15 38 11 66 14 97M14 51C30 47 42 50 57 48', L: 'M14 4C11 36 15 64 11 94C32 96 50 91 66 94', U: 'M10 4C8 28 8 48 10 66C15 104 61 104 66 64C68 44 66 26 69 4',
+  E: 'M66 8C46 4 28 6 12 6C14 38 10 66 12 94C32 96 50 92 68 94M13 50C30 48 44 50 57 48', N: 'M8 96C10 60 8 30 12 4C34 34 50 66 68 94C70 62 66 34 70 2', T: 'M5 9C28 4 50 10 72 6M39 9C36 40 41 66 37 97',
+  ש: 'M-10 8C-9 40 -5 70 5 91C27 96 49 95 66 91C80 74 84 40 85 6M38 8C40 36 35 60 20 84', ו: 'M19 13C34 6 49 10 48 28C50 50 46 72 47 95',
+  ט: 'M42 23C46 3 76 2 77 38C79 74 66 94 39 94C10 94 0 76 1 46C2 30 1 18 0 5', ף: 'M31 50C15 54 4 42 7 27C12 4 44 2 57 14C69 25 65 50 65 68C66 86 63 100 64 112',
+  '+': 'M39 22C36 42 40 60 37 80M9 52C28 49 48 54 67 50',
 };
-const NARROW = { I: 62, י: 40 }, COLORS = ['#FFFDF5', '#FBE08D', '#BFE3DB', '#FFFDF5', '#FFC9B8'];
-/* Each letter is drawn seven times: its bone thick in blue and thinner in a color, over three shadows. */
+const WIDTHS = { L: 64, U: 78, ש: 108, ו: 56, ט: 98, ף: 84 }, COLORS = ['#FFFDF5', '#BFE3DB', '#FFC9B8', '#FBE08D']; // the first letter is white, and the others take turns
+/* Each letter is drawn seven times: its bone thick in blue and thinner in a color, over three shadows. The shadows
+   fall to the right, and the next letter there covers them. So in Hebrew the last letter is drawn first. */
 function title(word) {
   const letters = [...word.toUpperCase()].filter(c => BONES[c]), rtl = /[א-ת]/.test(word);
   if (letters.length < 2) return '';
-  const wide = letters.reduce((sum, c) => sum + (NARROW[c] || 70), 0), size = Math.min(.74, 286 / wide - .02), step = (300 - wide * size) / letters.length;
+  const wide = letters.reduce((sum, c) => sum + (WIDTHS[c] || 70), 0), size = Math.min(.74, 286 / wide - .02), step = (300 - wide * size) / letters.length;
   let at = 18;
   const drawn = letters.map((c, i) => {
-    const width = (NARROW[c] || 70) * size, x = at + width / 2; at += width + step;
+    const width = (WIDTHS[c] || 70) * size, x = at + width / 2; at += width + step;
     const line = (move, thick, color, seed) => `<path d="${byHand(BONES[c], .7, seed)}" transform="translate(${move} ${move * 1.2})" stroke="${color}" stroke-width="${thick}"/>`;
-    return `<g class="ch" style="--i:${i}"><g transform="translate(${(rtl ? 336 - x : x).toFixed(1)} ${(58 + 8 * Math.sin(i * 1.9 + .5)).toFixed(1)}) rotate(${[-9, 6, -4, 8, -7, 5, -6, 9][i % 8] * (rtl ? .7 : 1)}) scale(${(size + .03 * some(i)).toFixed(2)}) translate(-38 -50)">${line(10, 30, INK, i)}${line(10, 24, '#FBF8EC', i)}${line(7, 28, INK, i)}${line(7, 23, '#8FA3E0', i)}${line(4, 29, INK, i)}${line(4, 24, '#FBF8EC', i)}${line(0, 32, INK, i)}${line(0, 25, COLORS[(i * 2 + (i > 3)) % 5], i)}</g></g>`;
+    return `<g class="ch" style="--i:${i}"><g transform="translate(${(rtl ? 336 - x : x).toFixed(1)} ${(58 + 8 * Math.sin(i * 1.9 + .5)).toFixed(1)}) rotate(${[-9, 6, -4, 8, -7, 5, -6, 9][i % 8] * (rtl ? .7 : 1)}) scale(${(size + .03 * some(i)).toFixed(2)}) translate(-38 -50)">${line(10, 30, INK, i)}${line(10, 24, '#FBF8EC', i)}${line(7, 28, INK, i)}${line(7, 23, '#8FA3E0', i)}${line(4, 29, INK, i)}${line(4, 24, '#FBF8EC', i)}${line(0, 32, INK, i)}${line(0, 25, COLORS[i && (i - 1) % 3 + 1], i)}</g></g>`;
   });
-  return `<svg class="fat" viewBox="0 0 336 118" fill="none" stroke-linecap="round" stroke-linejoin="round">${drawn.join('')}</svg>`;
+  return `<svg class="fat" viewBox="0 0 336 118" fill="none" stroke-linecap="round" stroke-linejoin="round">${(rtl ? drawn.reverse() : drawn).join('')}</svg>`;
 }
 
 /* ---------- The desk ---------- */

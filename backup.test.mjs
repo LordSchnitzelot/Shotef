@@ -17,7 +17,7 @@ test('a backup holds the progress and the settings, but never the API keys', () 
 });
 
 test('the file name carries the date', () => {
-  assert.equal(B.fileName(Date.UTC(2026, 0, 2, 15)), 'speaking-backup-2026-01-02.json');
+  assert.equal(B.fileName(Date.UTC(2026, 0, 2, 15)), 'fluent+ backup 2026-01-02.json');
 });
 
 test('a backup survives being saved and read back', () => {

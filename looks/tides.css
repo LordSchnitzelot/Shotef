@@ -39,7 +39,7 @@ body[data-mic=rec] #shore .blue>i,body[data-mic=say] #shore .sand>i,body[data-dr
 
 /* ---------- Home ---------- */
 [data-view=home] header{padding-top:clamp(14px,5vh,50px)}
-[data-view=home] h1{font-size:clamp(58px,21.5vw,84px);line-height:1;letter-spacing:var(--track);padding-bottom:4px}
+[data-view=home] h1{font-size:clamp(58px,21.5vw,84px);line-height:1;letter-spacing:max(var(--track),-.02em);padding-bottom:4px}
 [data-view=home] #st{font-size:16.5px;min-height:46px;color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0a6 6 0 0 0 0 12z' fill='%232A3FE5'/%3E%3Cpath d='M6 0a6 6 0 0 1 0 12z' fill='%23FFB27A'/%3E%3C/svg%3E") calc(var(--side) + 3px) 5px/12px no-repeat;padding-inline-start:calc(var(--side) + 24px)}
 [dir=rtl] [data-view=home] #st{background-position:right calc(var(--side) + 3px) top 5px}
 #home{gap:0}

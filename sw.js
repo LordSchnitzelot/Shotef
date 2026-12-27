@@ -9,6 +9,7 @@
    Requests to other sites (the AI, Phonon and its voices) are left alone; Phonon keeps its own
    copy of its model. */
 
+/* The app's first name. It stays, like the name of the database (store.js): nobody sees it. */
 const CACHE = 'speaking-app';
 /* DEFAULT: how long to wait for the network before using the saved copy. */
 const WAIT = 4000;

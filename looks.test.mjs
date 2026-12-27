@@ -57,6 +57,13 @@ test('in every look, a new word that the learner says comes in with an effect', 
   }
 });
 
+/* A letter without a drawing would be missing from the title, and nothing else would tell. */
+test('Scrapbook has a drawing of every letter of the app\'s name', () => {
+  const drawings = readFileSync('looks/scrapbook.js', 'utf8').match(/const BONES = \{([\s\S]*?)\n\};/)[1];
+  const drawn = [...drawings.matchAll(/(?:^|\s)'?([^\s'])'?: 'M/g)].map(m => m[1]);
+  for (const [lang, table] of Object.entries(STRINGS)) assert.deepEqual([...table['app.title'].toUpperCase()].filter(c => c !== '\u200F' && !drawn.includes(c)), [], lang);
+});
+
 /* That the microphone also stands out when nothing may move is checked with a picture, in tools/browser-check.mjs. */
 test('in every look, the microphone stands out on the learner\'s turn, and the screens move', () => {
   for (const name of names) {

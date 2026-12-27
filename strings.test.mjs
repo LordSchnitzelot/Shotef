@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { STRINGS, t, setUiLang, setLanguages, langName } from './strings.js';
 import { MODES } from './drills.js';
+import { fileName } from './backup.js';
 import pack from './packs/en-he/pack.js';
 
 const holes = s => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
@@ -26,6 +27,19 @@ test('every Hebrew text is translated', () => {
     if (same.has(k) || /^[^\p{L}]*$/u.test(v)) continue;
     assert.ok(hebrew.test(v), 'not translated: ' + k + ' = ' + v);
   }
+});
+
+test('the app has the same name everywhere', () => {
+  const name = STRINGS.en['app.title'], html = readFileSync('index.html', 'utf8'), manifest = JSON.parse(readFileSync('manifest.webmanifest', 'utf8'));
+  assert.equal(html.match(/<title>(.*)<\/title>/)[1], name);
+  assert.equal(html.match(/<meta name="apple-mobile-web-app-title" content="(.*)">/)[1], name);
+  assert.deepEqual([manifest.name, manifest.short_name], [name, name]);
+  assert.ok(fileName().startsWith(name + ' '), fileName());
+});
+
+test('the plus of the Hebrew name stays after the word', () => {
+  /* Without the mark \u200F, a line that runs from left to right shows the plus before the word. */
+  assert.match(STRINGS.he['app.title'], /^[א-ת]+\+\u200F$/);
 });
 
 test('every key used in index.html is in the table', () => {

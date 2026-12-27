@@ -1,6 +1,6 @@
 {
-  "name": "Speaking App",
-  "short_name": "Speaking",
+  "name": "fluent+",
+  "short_name": "fluent+",
   "description": "A voice-first trainer for spoken English: talk with an AI tutor and drill words and sentences out loud.",
   "start_url": "./",
   "scope": "./",

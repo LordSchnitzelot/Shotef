@@ -826,6 +826,14 @@ async function main() {
   await page.click('#save');
   check('Hebrew interface: the page turns right-to-left', await page.evaluate(() => document.documentElement.dir === 'rtl' && document.documentElement.lang === 'he'));
   check('Hebrew interface: the home screen is in Hebrew', (await page.textContent('#home')).includes('שיחה חופשית'));
+  /* The plus of the name comes after the word: on its left, also in the browser's tab, which may run from left to right. */
+  const plus = await page.evaluate(() => {
+    const line = document.createElement('p'), at = i => { const r = document.createRange(); r.setStart(line.firstChild, i); r.setEnd(line.firstChild, i + 1); return r.getBoundingClientRect().left; };
+    line.dir = 'ltr'; line.textContent = document.title; document.body.append(line);
+    const lefts = [...document.title.trim()].slice(0, 5).map((c, i) => at(i)); line.remove();
+    return { tab: document.title, title: document.querySelector('#title').textContent, lefts };
+  });
+  check('Hebrew interface: the app has its Hebrew name, and the plus comes after the word', plus.tab === STRINGS.he['app.title'] && plus.title === plus.tab && plus.lefts.every((x, i) => !i || x < plus.lefts[i - 1]), plus.tab);
   check('Hebrew interface: the voice choice is saved', await page.evaluate(() => JSON.parse(localStorage.getItem('sp2_s')).voice === 'Harper'));
   await shot('13-home-he');
   second = 'silent'; noHebrew = true;
@@ -869,7 +877,7 @@ async function main() {
   /* Backup: save a file, empty the database, and restore it (spec 8). The look comes back too. */
   const wordsBefore = await page.evaluate(() => document.querySelector('#wb').textContent);
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('#bexp')]);
-  const backupPath = join(tmpdir(), `speaking-backup-${process.pid}.json`);
+  const backupPath = join(tmpdir(), `backup-${process.pid}.json`);
   await download.saveAs(backupPath);
   const backup = JSON.parse(await readFile(backupPath, 'utf8'));
   check('Backup: the file holds the words and no API key', backup.words.length > 0 && !JSON.stringify(backup).includes('test-key'), backup.words.length + ' words');
